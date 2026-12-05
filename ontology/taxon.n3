@@ -1,0 +1,55 @@
+@prefix ecopunk: <https://ecopunk.org/ontology/biosphere#> .
+@prefix dwc: <http://rs.tdwg.org/dwc/terms/> .
+@prefix po: <http://purl.obolibrary.org/obo/PO_> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix qudt: <http://qudt.org/schema/qudt/> .
+@prefix unit: <http://qudt.org/vocab/unit/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<https://ecopunk.org/entity/taxa/helianthus-annuus>
+    a ecopunk:TaxonEmbodiment , dwc:Taxon ;
+    dwc:scientificName "Helianthus annuus L." ;
+    dwc:vernacularName "Common Sunflower" ;
+    dwc:family "Asteraceae" ;
+    dwc:order "Asterales" ;
+    dwc:taxonConceptID <https://id.biodiversity.org.au/node/apni/2898181> ;
+    ecopunk:gbifUsageKey "9206251"^^xsd:integer ;
+    ecopunk:alaOccurrenceCount "773"^^xsd:integer ;
+    ecopunk:domesticationStatus "selective_breeding_crop" ;
+    ecopunk:photosyntheticPathway "C3" ;
+    ecopunk:fireResponse "annual_therophyte" ;
+    ecopunk:maxHeightM "1.65"^^xsd:double ;
+    ecopunk:rootDepthM "0.75"^^xsd:double ;
+    ecopunk:leafMassPerAreaGm2 "64.0"^^xsd:double ;
+    ecopunk:leafDryMatterContentMgG "215.0"^^xsd:double ;
+    ecopunk:leafNitrogenMgG "34.5"^^xsd:double ;
+    ecopunk:seedDryMassMg "58.0"^^xsd:double ;
+    prov:wasDerivedFrom <https://doi.org/10.1038/s41597-021-01006-6> , <https://id.biodiversity.org.au/node/apni/2898181> .
+
+<https://ecopunk.org/entity/taxa/gallus-gallus-domesticus> ecopunk:canGrazeTaxon <https://ecopunk.org/entity/taxa/helianthus-annuus> .
+<https://ecopunk.org/entity/taxa/ovis-aries> ecopunk:canGrazeTaxon <https://ecopunk.org/entity/taxa/helianthus-annuus> .
+
+# Responsive Cross-Entity Environmental Rules (SLG-VM N3Logic)
+{
+    ?actor ecopunk:overlapsCanopyVolume ?inst .
+    ?inst ecopunk:taxon <https://ecopunk.org/entity/taxa/helianthus-annuus> .
+} => {
+    ?inst ecopunk:activatesMorph <https://ecopunk.org/entity/taxa/helianthus-annuus#morph_walkthrough_parting> ;
+          ecopunk:emitsTopic <https://ecopunk.org/topic/foliage_parted> .
+} .
+
+{
+    ?grazer ecopunk:canGrazeTaxon <https://ecopunk.org/entity/taxa/helianthus-annuus> ;
+            ecopunk:bitesInstance ?inst .
+    ?inst ecopunk:taxon <https://ecopunk.org/entity/taxa/helianthus-annuus> .
+} => {
+    ?inst ecopunk:activatesMorph <https://ecopunk.org/entity/taxa/helianthus-annuus#morph_grazed_defoliation> ;
+          ecopunk:schedulesThermalTimeRegrowth true .
+} .
+
+{
+    ?inst ecopunk:taxon <https://ecopunk.org/entity/taxa/helianthus-annuus> ;
+          ecopunk:plantedOnSlopedTerrain ?cell .
+} => {
+    ?inst ecopunk:enforcesSubterraneanRootBoundaryIK <https://ecopunk.org/entity/taxa/helianthus-annuus#joint_root_tip> .
+} .
